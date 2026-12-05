@@ -28,6 +28,16 @@ section.content{padding:88px 20px}.wrap{width:min(100%,950px);margin:auto}.cente
 .cake{font-size:6rem;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 25px #f5a8bd55);transition:.25s}.cake:hover{transform:scale(1.08)}.letter{max-width:730px;margin:35px auto 0;padding:clamp(25px,5vw,48px);border:1px solid #ffffff26;border-radius:26px;background:linear-gradient(135deg,#fffaf00e,#ffffff08);color:#f5e8ee;line-height:2}.letter p{margin:0 0 15px}.signature{font:italic 1.5rem 'Playfair Display',serif;color:var(--pink);margin-top:25px}
 footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}footer b{color:var(--pink)}.reveal{opacity:0;transform:translateY(20px);transition:.8s}.reveal.visible{opacity:1;transform:none}
 #confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}.conf{position:absolute;top:-15px;width:8px;height:13px;animation:drop 4s linear forwards}@keyframes drop{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+
+/* Little teddy details added throughout the birthday surprise */
+.teddy-doodle{display:inline-flex;align-items:center;justify-content:center;line-height:1;filter:drop-shadow(0 7px 12px #0004);animation:teddyBob 3.2s ease-in-out infinite;user-select:none;pointer-events:none}
+.teddy-opening{position:absolute;right:clamp(18px,7vw,90px);bottom:clamp(18px,5vh,48px);font-size:clamp(3.2rem,8vw,5.2rem);transform:rotate(9deg);opacity:.96}
+.teddy-corner{position:relative}
+.teddy-corner:after{content:"🧸";position:absolute;right:14px;top:12px;font-size:clamp(1.55rem,4vw,2.25rem);opacity:.82;filter:drop-shadow(0 5px 9px #0003);animation:teddyBob 3.6s ease-in-out infinite;pointer-events:none}
+.teddy-gallery{display:block;text-align:center;font-size:2rem;margin:10px auto -18px;animation:teddyBob 3.2s ease-in-out infinite}
+.teddy-letter{display:block;text-align:right;font-size:2rem;margin-top:12px;animation:teddyBob 3.2s ease-in-out infinite}
+@keyframes teddyBob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.teddy-doodle,.teddy-corner:after,.teddy-gallery,.teddy-letter{animation:none}}
 @media(max-width:650px){section.content{padding:72px 17px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.polaroid,.polaroid:nth-child(2),.polaroid:nth-child(5){grid-column:span 1;transform:rotate(var(--tilt))}.polaroid img{height:230px}.choices{grid-template-columns:1fr}.music{right:9px;top:9px}.distance-card{padding:24px}}
 </style>
 </head>
@@ -36,7 +46,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 <audio id="song" preload="auto" loop><source src="assets/thinking-of-you-ap-dhillon.mp3" type="audio/mpeg"></audio>
 <div class="music" id="musicControl"><span>♪ Thinking Of You</span><button id="musicToggle" aria-label="Pause music">Ⅱ</button></div>
 <main>
-<section class="screen" id="opening"><div class="intro">
+<section class="screen" id="opening"><span class="teddy-doodle teddy-opening" aria-hidden="true">🧸</span><div class="intro">
  <div class="eyebrow">a little surprise, made only for you</div><div class="heart">♡</div>
  <h1>Hey, <em>Khushhh.</em></h1>
  <p class="lead">I wish I could be next to you today — stealing your attention, making you laugh, and being the first one to wish you in person.<br>Since you're away, I made a little place where you and I can still meet.</p>
@@ -51,7 +61,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 </div></section>
 
 <section class="content"><div class="wrap reveal">
- <div class="center"><div class="kicker">the gallery of us</div><h2>Some of my favourite<br><em>reasons to smile.</em></h2><p class="sub">Each photo has its own little note. Open them one by one. ♡</p></div>
+ <div class="center"><div class="kicker">the gallery of us</div><span class="teddy-doodle teddy-gallery" aria-hidden="true">🧸</span><h2>Some of my favourite<br><em>reasons to smile.</em></h2><p class="sub">Each photo has its own little note. Open them one by one. ♡</p></div>
  <div class="gallery" id="gallery">
   <article class="polaroid" style="--tilt:-2deg"><img src="assets/photos/memory-01.jpeg" alt="A candlelit dinner memory"><div class="caption">A moment I'd replay.</div><button class="note-toggle" type="button" aria-expanded="false">open the note ♡</button><div class="photo-note" hidden aria-live="polite">If I could pause one evening, it would be one where I get to sit across from you and forget the rest of the world.</div></article>
   <article class="polaroid" style="--tilt:2deg"><img src="assets/photos/memory-02.jpeg" alt="A sunny selfie together"><div class="caption">My favourite company.</div><button class="note-toggle" type="button" aria-expanded="false">open the note ♡</button><div class="photo-note" hidden aria-live="polite">Even a regular day feels like a small adventure when you're next to me.</div></article>
@@ -66,7 +76,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 
 <section class="content"><div class="wrap reveal">
  <div class="center"><div class="kicker">the most us thing ever</div><h2>We fight. We feel.<br><em>We find our way back.</em></h2></div>
- <div class="story">
+ <div class="story teddy-corner">
   <p>We both know we're not the couple that never fights. Sometimes we get annoyed, sometimes we argue, and sometimes a tiny thing becomes a whole situation. 😅</p>
   <p>But then there's that moment when you start crying… and suddenly my anger has nowhere left to go. The argument becomes unimportant. I just want you okay.</p>
   <p class="pull">And somehow, there you are — crying, smiling, and still right there with me.</p>
@@ -77,13 +87,13 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 
 <section class="content"><div class="wrap reveal center">
  <div class="kicker">a birthday from a little far away</div><h2>Different places today.<br><em>Same little universe.</em></h2>
- <div class="distance-card"><div class="moon">🌙</div><p>I wish I could show up at your door with flowers, a cake, and the biggest hug. Since I can't do that today, let this page carry a little of that love to you.</p><p style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.25rem">Today may keep us in different places, but I'm grateful for every moment we get to share.</p></div>
+ <div class="distance-card teddy-corner"><div class="moon">🌙</div><p>I wish I could show up at your door with flowers, a cake, and the biggest hug. Since I can't do that today, let this page carry a little of that love to you.</p><p style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.25rem">Today may keep us in different places, but I'm grateful for every moment we get to share.</p></div>
 </div></section>
 
 <section class="content"><div class="wrap reveal center">
  <div class="kicker">a very serious date-planning meeting</div><h2>When you're back…<br><em>I'm taking you out.</em></h2>
  <p class="sub">Your birthday gift includes one date with me. You get to plan the vibe. I reserve the right to be extra excited. 🤭</p>
- <div class="quiz">
+ <div class="quiz teddy-corner">
   <div class="eyebrow" id="qstep">DATE PLANNER • 01 / 04</div><div class="progress"><span id="bar"></span></div>
   <div class="qtitle" id="question">First things first… what kind of date are we having?</div>
   <div class="choices" id="choices"></div>
@@ -94,7 +104,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 </div></section>
 
 <section class="content center"><div class="wrap reveal">
- <div class="kicker">make a birthday wish</div><h2>Close your eyes,<br><em>birthday girl.</em></h2>
+ <div class="kicker">make a birthday wish</div><div class="teddy-doodle" aria-hidden="true" style="font-size:2rem;margin:8px">🧸</div><h2>Close your eyes,<br><em>birthday girl.</em></h2>
  <p class="sub">Tap the cake, make a wish, and save one tiny wish for us too.</p>
  <div style="margin:25px 0 8px"><span class="cake" id="cake" role="button" tabindex="0" aria-label="Celebrate birthday">🎂</span></div>
  <div class="note" id="cakeNote">Your candles are waiting, Khushhh.</div>
@@ -102,7 +112,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
 
 <section class="content"><div class="wrap reveal">
  <div class="center"><div class="kicker">a letter, from me to you</div><h2>For the girl who makes<br><em>my world feel warmer.</em></h2></div>
- <div class="letter">
+ <div class="letter teddy-corner">
   <p>My Khushhh,</p>
   <p>Happy birthday, my love. ❤️</p>
   <p>I wish I was there to see your face when you read this. I wish I could hug you, tease you, make you laugh, and tell you all of this while looking at you. But until I get to do that, here's a little piece of my heart on your screen.</p>
@@ -111,7 +121,7 @@ footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}f
   <p>I also know that life doesn't always let us write the future exactly how we imagine it. I don't want to make promises about forever when neither of us can control what tomorrow holds. But whatever time and moments life gives us, I want to make them beautiful with you — to laugh, care for each other, make memories, be silly, and enjoy having each other in our lives. Let's not let worries about forever take away the happiness we can share today. One day at a time, with honesty, kindness, and lots of smiles. ❤️</p>
   <p>Enjoy your day, birthday girl. Let everyone pamper you today. I'll collect my birthday hug when you're back — with interest. 🤭</p>
   <p class="serif" style="font-size:1.25rem;color:var(--gold)">Until then, consider this your biggest hug from a distance.</p>
-  <div class="signature">Forever Yours,<br>Ronaldo ❤️</div>
+  <div class="signature">Forever Yours,<br>Ronaldo ❤️</div><span class="teddy-doodle teddy-letter" aria-hidden="true">🧸💗</span>
  </div>
 </div></section>
 <section class="content center"><div class="wrap reveal"><div class="heart">♡</div><div class="kicker">one last thing</div><h2>Happy birthday,<br><em>Khushhh.</em></h2><p class="sub">I can't wait till you're back. We have a date to go on, memories to make, and a lot of hugs to catch up on.</p><button class="btn primary" id="finalBtn" style="margin-top:28px">Send all my love your way ✨</button></div></section>
