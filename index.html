@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180f1d">
+<title>Khushhh — A little place called us</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--bg:#180f1d;--cream:#fff7ef;--pink:#f5a8bd;--rose:#c86b87;--gold:#e8c995;--muted:#d2bdc8;--glass:#ffffff0d;--line:#ffffff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 12%,#76465b66,transparent 38%),radial-gradient(ellipse at 85% 45%,#4b365f77,transparent 42%),linear-gradient(145deg,#160e1b,#241625 55%,#120e1a)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.28;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 20%,white 50%,transparent),radial-gradient(1px 1px at 80% 12%,white 50%,transparent),radial-gradient(1.5px 1.5px at 65% 72%,#ffd8e7 50%,transparent),radial-gradient(1px 1px at 28% 83%,white 50%,transparent);background-size:240px 220px}
+button{font:inherit;cursor:pointer}a{color:inherit}.serif,h1,h2,h3{font-family:'Playfair Display',serif}.screen{min-height:100svh;display:grid;place-items:center;padding:34px 18px}.intro{text-align:center;max-width:780px}.eyebrow,.kicker{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(3.3rem,10vw,7rem);line-height:.94;margin:22px 0;color:#fff4f3}h1 em,h2 em{color:var(--pink);font-weight:500}.lead{max-width:590px;margin:0 auto 27px;color:var(--muted);line-height:1.9;font-size:clamp(1rem,2.4vw,1.15rem)}.heart{font-size:3.2rem;color:var(--pink);filter:drop-shadow(0 0 18px #ff83b8);animation:pulse 1.7s infinite}@keyframes pulse{50%{transform:scale(1.14)}}.btn{border:1px solid #ffffff45;background:#ffffff12;color:#fff7f2;border-radius:99px;padding:13px 21px;transition:.25s}.btn:hover{transform:translateY(-2px);border-color:var(--pink);background:#f5a8bd24}.btn.primary{background:linear-gradient(115deg,#f5a8bd,#e8c995);color:#291724;border:0;font-weight:700;box-shadow:0 12px 34px #e887aa33}.tiny{color:#bca8b5;font-size:.82rem;margin-top:15px}.hidden{display:none!important}
+.music{position:fixed;z-index:20;right:15px;top:14px;display:none;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:#211525d9;backdrop-filter:blur(12px);color:#fff;font-size:.8rem}.music.show{display:flex}.music button{border:0;background:none;color:var(--pink);font-size:1.05rem}
+section.content{padding:88px 20px}.wrap{width:min(100%,950px);margin:auto}.center{text-align:center}.kicker{color:var(--pink)}h2{font-size:clamp(2.35rem,6vw,4.5rem);line-height:1.06;margin:14px 0 18px}.sub{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.85}.hero-orbit{width:min(78vw,350px);aspect-ratio:1;border:1px solid #f5a8bd77;border-radius:50%;margin:38px auto 18px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#f5a8bd26 0 16%,#9d6c9d22 45%,transparent 70%);box-shadow:0 0 75px #e78cb733,inset 0 0 45px #f5a8bd18}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:8%;border:1px solid #f5a8bd55;border-radius:50%;transform:rotate(35deg) scaleY(.45)}.hero-orbit:after{transform:rotate(-35deg) scaleY(.45)}.hero-orbit span{font-size:4rem}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;margin-top:38px}.polaroid{grid-column:span 2;padding:10px 10px 16px;background:#f6eee8;color:#392a32;border-radius:4px;box-shadow:0 15px 35px #0005;transform:rotate(var(--tilt));transition:.3s;text-align:left}.polaroid:nth-child(2),.polaroid:nth-child(5){grid-column:span 2;transform:rotate(calc(var(--tilt)*-1)) translateY(18px)}.polaroid:hover{transform:rotate(0) translateY(-7px) scale(1.025);z-index:2}.polaroid img{display:block;width:100%;height:290px;object-fit:cover;filter:saturate(.88)}.polaroid .caption{font:italic 1.05rem 'Playfair Display',serif;text-align:center;padding:13px 3px 0}.polaroid button{display:block;width:100%;border:0;background:none;color:#7e5364;font-size:.72rem;margin-top:7px}.note{min-height:28px;color:var(--gold);text-align:center;margin-top:28px;line-height:1.6}
+.story{max-width:730px;margin:38px auto 0;padding:clamp(24px,5vw,45px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 25px 80px #0003;line-height:1.95;color:#f4e5ec}.story .pull{font:italic clamp(1.35rem,3vw,1.8rem) 'Playfair Display',serif;color:var(--pink);line-height:1.45;margin:20px 0}
+.distance-card{max-width:720px;margin:35px auto 0;border:1px solid #ffffff25;border-radius:28px;padding:30px;background:#ffffff0c;text-align:center}.distance-card .moon{font-size:3.3rem}.distance-card p{color:var(--muted);line-height:1.8}
+.quiz{max-width:720px;margin:35px auto 0;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,42px);background:#ffffff0c;text-align:center}.progress{height:4px;background:#ffffff18;border-radius:9px;margin:20px 0 28px;overflow:hidden}.progress span{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:.3s}.qtitle{font:500 clamp(1.5rem,4vw,2.2rem) 'Playfair Display',serif;margin:12px 0 25px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{padding:16px;border:1px solid #ffffff2b;border-radius:17px;background:#ffffff0b;color:#fff;text-align:left;transition:.2s}.choice:hover{border-color:var(--pink);background:#f5a8bd20;transform:translateY(-2px)}.choice small{display:block;color:#cdb8c5;margin-top:5px;line-height:1.5}.reaction{min-height:54px;color:var(--gold);line-height:1.7;margin:18px 0 0}.quiz-actions{margin-top:15px}.summary{display:none;text-align:left;margin-top:25px;padding:22px;border-radius:18px;background:#ffffff0c;line-height:1.9}.summary.show{display:block}.summary strong{color:var(--pink)}
+.cake{font-size:6rem;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 25px #f5a8bd55);transition:.25s}.cake:hover{transform:scale(1.08)}.letter{max-width:730px;margin:35px auto 0;padding:clamp(25px,5vw,48px);border:1px solid #ffffff26;border-radius:26px;background:linear-gradient(135deg,#fffaf00e,#ffffff08);color:#f5e8ee;line-height:2}.letter p{margin:0 0 15px}.signature{font:italic 1.5rem 'Playfair Display',serif;color:var(--pink);margin-top:25px}
+footer{text-align:center;padding:55px 20px 75px;color:#bca8b5;font-size:.83rem}footer b{color:var(--pink)}.reveal{opacity:0;transform:translateY(20px);transition:.8s}.reveal.visible{opacity:1;transform:none}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}.conf{position:absolute;top:-15px;width:8px;height:13px;animation:drop 4s linear forwards}@keyframes drop{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+@media(max-width:650px){section.content{padding:72px 17px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.polaroid,.polaroid:nth-child(2),.polaroid:nth-child(5){grid-column:span 1;transform:rotate(var(--tilt))}.polaroid img{height:230px}.choices{grid-template-columns:1fr}.music{right:9px;top:9px}.distance-card{padding:24px}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<audio id="song" preload="auto" loop><source src="assets/thinking-of-you-ap-dhillon.mp3" type="audio/mpeg"></audio>
+<div class="music" id="musicControl"><span>♪ Thinking Of You</span><button id="musicToggle" aria-label="Pause music">Ⅱ</button></div>
+<main>
+<section class="screen" id="opening"><div class="intro">
+ <div class="eyebrow">a little surprise, made only for you</div><div class="heart">♡</div>
+ <h1>Hey, <em>Khushhh.</em></h1>
+ <p class="lead">I wish I could be next to you today — stealing your attention, making you laugh, and being the first one to wish you in person.<br>Since you're away, I made a little place where you and I can still meet.</p>
+ <button class="btn primary" id="openBtn">Come inside, birthday girl ✨</button>
+ <div class="tiny">Put on your headphones. This one's from me to you.</div>
+</div></section>
+<div id="site" class="hidden">
+<section class="content center"><div class="wrap reveal">
+ <div class="kicker">06 • 12 • 2026</div><h2>Welcome to<br><em>our little universe.</em></h2>
+ <p class="sub">A little dreamy, a little dramatic, a little silly — basically us. And today, the whole universe is celebrating you.</p>
+ <div class="hero-orbit"><span>💗</span></div><p class="serif" style="font-size:1.3rem;color:var(--gold)">Happy birthday, my favourite human.</p>
+</div></section>
+
+<section class="content"><div class="wrap reveal">
+ <div class="center"><div class="kicker">the gallery of us</div><h2>Some of my favourite<br><em>reasons to smile.</em></h2><p class="sub">Tap a photo to open the little note hidden behind it.</p></div>
+ <div class="gallery" id="gallery">
+  <article class="polaroid" style="--tilt:-2deg"><img src="assets/photos/memory-01.jpeg" alt="A candlelit dinner memory"><div class="caption">A moment I'd replay.</div><button data-note="If I could pause one evening, it would be one where I get to sit across from you and forget the rest of the world.">open the note ♡</button></article>
+  <article class="polaroid" style="--tilt:2deg"><img src="assets/photos/memory-02.jpeg" alt="A sunny selfie together"><div class="caption">My favourite company.</div><button data-note="Even a regular day feels like a small adventure when you're next to me.">open the note ♡</button></article>
+  <article class="polaroid" style="--tilt:-1deg"><img src="assets/photos/memory-03.jpeg" alt="A close selfie together"><div class="caption">Just us, being us.</div><button data-note="This is the kind of memory that doesn't need a special occasion. You being there is enough.">open the note ♡</button></article>
+  <article class="polaroid" style="--tilt:2deg"><img src="assets/photos/memory-04.jpeg" alt="A favourite photo together"><div class="caption">A little happiness.</div><button data-note="That smile of yours deserves its own place in every version of my future.">open the note ♡</button></article>
+  <article class="polaroid" style="--tilt:-2deg"><img src="assets/photos/memory-05.jpeg" alt="A playful affectionate moment"><div class="caption">Caught being cute.</div><button data-note="Proof that I am very lucky… and that you are sometimes very distracting. 😂❤️">open the note ♡</button></article>
+ </div><div class="note" id="photoNote" aria-live="polite">Five little snapshots. A million feelings.</div>
+</div></section>
+
+<section class="content"><div class="wrap reveal">
+ <div class="center"><div class="kicker">the most us thing ever</div><h2>We fight. We feel.<br><em>We find our way back.</em></h2></div>
+ <div class="story">
+  <p>We both know we're not the couple that never fights. Sometimes we get annoyed, sometimes we argue, and sometimes a tiny thing becomes a whole situation. 😅</p>
+  <p>But then there's that moment when you start crying… and suddenly my anger has nowhere left to go. The argument becomes unimportant. I just want you okay.</p>
+  <p class="pull">And somehow, there you are — crying, smiling, and still right there with me.</p>
+  <p>I love that we can find our way back to each other. I don't expect us to be perfect. I just hope we keep learning how to understand each other, be softer with each other, and choose each other even after the difficult moments.</p>
+  <p>One request, birthday girl: let's keep more laughter than arguments, more hugs than stubborn silence, and always make room for that smile. ❤️</p>
+ </div>
+</div></section>
+
+<section class="content"><div class="wrap reveal center">
+ <div class="kicker">a birthday from a little far away</div><h2>Different places today.<br><em>Same little universe.</em></h2>
+ <div class="distance-card"><div class="moon">🌙</div><p>I wish I could show up at your door with flowers, a cake, and the biggest hug. Since I can't do that today, let this page carry a little of that love to you.</p><p style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.25rem">The distance is temporary. You are my favourite constant.</p></div>
+</div></section>
+
+<section class="content"><div class="wrap reveal center">
+ <div class="kicker">a very serious date-planning meeting</div><h2>When you're back…<br><em>I'm taking you out.</em></h2>
+ <p class="sub">Your birthday gift includes one date with me. You get to plan the vibe. I reserve the right to be extra excited. 🤭</p>
+ <div class="quiz">
+  <div class="eyebrow" id="qstep">DATE PLANNER • 01 / 04</div><div class="progress"><span id="bar"></span></div>
+  <div class="qtitle" id="question">First things first… what kind of date are we having?</div>
+  <div class="choices" id="choices"></div>
+  <div class="reaction" id="reaction" aria-live="polite">Choose honestly. I am taking notes. 👀</div>
+  <div class="quiz-actions"><button class="btn primary hidden" id="nextBtn">Next question →</button></div>
+  <div class="summary" id="summary"></div>
+ </div>
+</div></section>
+
+<section class="content center"><div class="wrap reveal">
+ <div class="kicker">make a birthday wish</div><h2>Close your eyes,<br><em>birthday girl.</em></h2>
+ <p class="sub">Tap the cake, make a wish, and save one tiny wish for us too.</p>
+ <div style="margin:25px 0 8px"><span class="cake" id="cake" role="button" tabindex="0" aria-label="Celebrate birthday">🎂</span></div>
+ <div class="note" id="cakeNote">Your candles are waiting, Khushhh.</div>
+</div></section>
+
+<section class="content"><div class="wrap reveal">
+ <div class="center"><div class="kicker">a letter, from me to you</div><h2>For the girl who makes<br><em>my world feel warmer.</em></h2></div>
+ <div class="letter">
+  <p>My Khushhh,</p>
+  <p>Happy birthday, my love. ❤️</p>
+  <p>I wish I was there to see your face when you read this. I wish I could hug you, tease you, make you laugh, and tell you all of this while looking at you. But until I get to do that, here's a little piece of my heart on your screen.</p>
+  <p>I hope this year brings you the kind of happiness that stays, the peace you deserve, the confidence to chase everything you want, and countless reasons to smile. Never forget how special you are.</p>
+  <p>Thank you for the little moments, the silly moments, the smiles, and even the moments when we have to find our way back to each other. I don't need every day to be perfect. I just want us to keep growing, understanding, laughing, and making memories.</p>
+  <p>Enjoy your day, birthday girl. Let everyone pamper you today. I'll collect my birthday hug when you're back — with interest. 🤭</p>
+  <p class="serif" style="font-size:1.25rem;color:var(--gold)">Until then, consider this your biggest hug from a distance.</p>
+  <div class="signature">Forever Yours,<br>Ronaldo ❤️</div>
+ </div>
+</div></section>
+<section class="content center"><div class="wrap reveal"><div class="heart">♡</div><div class="kicker">one last thing</div><h2>Happy birthday,<br><em>Khushhh.</em></h2><p class="sub">I can't wait till you're back. We have a date to go on, memories to make, and a lot of hugs to catch up on.</p><button class="btn primary" id="finalBtn" style="margin-top:28px">Send all my love your way ✨</button></div></section>
+<footer>Made with love, a little drama, and one very favourite girl.<br><b>Forever Yours, Ronaldo ❤️</b></footer>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+const song=$('#song');let playing=false;
+function toggleMusic(){if(playing){song.pause();playing=false;$('#musicToggle').textContent='▶'}else{song.play().then(()=>{playing=true;$('#musicToggle').textContent='Ⅱ'}).catch(()=>{$('#musicToggle').textContent='▶'})}}
+$('#openBtn').addEventListener('click',()=>{$('#opening').classList.add('hidden');$('#site').classList.remove('hidden');$('#musicControl').classList.add('show');toggleMusic();window.scrollTo(0,0);observeReveal()});
+$('#musicToggle').addEventListener('click',toggleMusic);
+document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{$('#photoNote').textContent=b.dataset.note}));
+const qs=[
+ {q:'First things first… what kind of date are we having?',a:[['🍝','Dinner date','Good food, pretty lights, and me looking at you more than the menu.'],['🚗','Long drive','Your playlist, my driving, and at least 17 “are we there yet?”s.'],['🎬','Movie date','You choose the movie. I will pretend I am not just there for the snacks and your company.'],['🎁','Surprise me','Dangerous choice. Now I have to become mysterious and romantic.'] ],react:['Dinner date? Already imagining us across the table. ❤️','A drive with you? That sounds like my kind of escape.','Movie date locked. I am claiming the armrest next to you. 🤭','Surprise mode activated. You just gave me creative freedom!']},
+ {q:'What's the outfit vibe for our date?',a:[['✨','Cute and dressed up','Okay, I will try to look presentable enough to deserve this date.'],['🖤','Black outfit energy','Main-character couple entry. I see the vision.'],['🌸','Comfortable and pretty','My favourite dress code is you being comfortable.'],['🤫','You decide for me','Trusting my fashion judgement? Bold. Very bold.'] ],react:['Noted. I will dress up too. This is an occasion.','Black outfit? We are about to look like a movie poster.','Comfort first. I just want you happy and comfy.','I accept this responsibility. No returns, no exchanges. 😂']},
+ {q:'What are we eating?',a:[['🍕','Pizza / comfort food','Excellent. Sharing is caring… but I am still stealing one bite.'],['🍰','Dessert first','Finally, someone understands the correct order of life.'],['🍜','Your favourite food','Your choice wins. I am not even opening the debate.'],['🤷','You choose, Ronaldo','I have been trusted with a very important mission. Wish me luck.'] ],react:['Pizza date! I am already negotiating for the last slice.','Dessert first. This is why we are compatible.','Your favourite it is. Tell me the craving and consider it done.','I choose… a place where I get to sit next to you. Smooth, right?']},
+ {q:'One final condition. What do I owe you?',a:[['🫂','A very long hug','Approved. Duration: until you say “bas karo”.'],['💐','Flowers','Done. You deserve flowers on ordinary days too.'],['📸','Cute pictures together','Accepted. I promise not to blink in every photo.'],['❤️','All three, obviously','Greedy birthday girl. Luckily, I am prepared.'] ],react:['One long hug reserved. No expiry date.','Flowers for my favourite girl. Absolutely.','A photo session it is. We need new memories.','All three? Your birthday powers are too strong. 😂❤️']}
+];
+let step=0,answers=[];
+function renderQ(){let q=qs[step];$('#qstep').textContent=`DATE PLANNER • 0${step+1} / 04`;$('#bar').style.width=((step+1)/4*100)+'%';$('#question').textContent=q.q;$('#choices').innerHTML='';$('#reaction').textContent='Choose honestly. I am taking notes. 👀';$('#nextBtn').classList.add('hidden');q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<span style="font-size:1.35rem">${a[0]}</span> <b>${a[1]}</b><small>${a[2]}</small>`;b.onclick=()=>{answers[step]=a[1];$('#reaction').textContent=q.react[i];[...$('#choices').children].forEach(x=>x.style.borderColor='');b.style.borderColor='var(--pink)';$('#nextBtn').classList.remove('hidden');$('#nextBtn').textContent=step===3?'Reveal our date plan 💌':'Next question →'};$('#choices').append(b)})}
+$('#nextBtn').addEventListener('click',()=>{if(step<3){step++;renderQ()}else{showSummary()}});
+function showSummary(){$('#qstep').textContent='DATE PLAN • APPROVED';$('#bar').style.width='100%';$('#question').textContent='Our date, according to you. 💗';$('#choices').innerHTML='';$('#reaction').textContent='I have officially started looking forward to this.';$('#nextBtn').classList.add('hidden');$('#summary').classList.add('show');$('#summary').innerHTML=`<b>Our little plan:</b><br>✦ Date vibe: <strong>${answers[0]}</strong><br>✦ Outfit mood: <strong>${answers[1]}</strong><br>✦ Food plan: <strong>${answers[2]}</strong><br>✦ Your birthday demand: <strong>${answers[3]}</strong><br><br><span style="color:var(--pink);font-family:'Playfair Display',serif;font-size:1.35rem">Date officially requested for when you're back.</span><br>Attendance: compulsory (hugs included). Terms: one very happy Ronaldo. ❤️`;}
+renderQ();
+function confetti(){for(let i=0;i<110;i++){let e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=['#f5a8bd','#e8c995','#d9b3ed','#fff'][i%4];e.style.animationDelay=Math.random()*1.5+'s';$('#confetti').append(e);setTimeout(()=>e.remove(),5200)}}
+function cake(){confetti();$('#cake').textContent='🕯️';$('#cakeNote').textContent='Make a wish, Khushhh. I hope every beautiful thing finds its way to you. ✨';setTimeout(()=>$('#cake').textContent='🎂',2200)}
+$('#cake').addEventListener('click',cake);$('#cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cake()}});
+$('#finalBtn').addEventListener('click',()=>{confetti();$('#finalBtn').textContent='Love delivered. Hugs pending. ❤️'});
+function observeReveal(){let obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(x=>obs.observe(x))}
+</script>
+</body></html>
